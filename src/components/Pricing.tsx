@@ -87,7 +87,7 @@ export function Pricing({ onSelectTier }: PricingProps) {
                 </div>
 
                 <p className="text-xs text-zinc-500 dark:text-white/40 mb-6 leading-relaxed">
-                  Your first month of service is free. $300 setup refundable within 30 days if no clear results. No contract, cancel anytime.
+                  Your first month is free. No genuine booking request within 30 days of launch? We refund the setup fee you paid, up to $300. <a href="/terms" className="underline underline-offset-2">Conditions apply</a>. No contract, cancel anytime.
                 </p>
 
                 <div className="space-y-3 mb-6">

@@ -91,7 +91,7 @@ function HeroSection() {
 
           <FadeIn delay={100}>
             <p className="text-[19px] text-[#3B5565] mb-7 max-w-[520px]">
-              When you can&apos;t answer, CloseCove texts the caller back within 60 seconds, answers common questions, and books the job.
+              When you can&apos;t answer, CloseCove texts the caller back within 60 seconds, answers common questions, and collects the booking request.
             </p>
           </FadeIn>
 
@@ -188,7 +188,7 @@ function PhoneMockup() {
               <Check className="w-3 h-3 text-white" strokeWidth={3} />
             </div>
             <div>
-              <p className="font-semibold text-[#12461F] text-[13px]">Booked: Friday, 2:00 p.m.</p>
+              <p className="font-semibold text-[#12461F] text-[13px]">Requested: Friday, 2:00 p.m.</p>
               <p className="text-[10px] text-[#12461F]/60">Confirmation sent to Priya</p>
             </div>
           </motion.div>
@@ -276,7 +276,7 @@ function HowItWorksSection() {
               <div className="bg-[#EAF2F6] rounded-[16px] p-5 mb-5 border border-[#C3D8E3]/50">
                 <h3 className="font-bold text-[17px] mb-1">CloseCove texts them back within 60 seconds.</h3>
                 <p className="text-[13px] text-[#3B5565] leading-relaxed mb-3">
-                  Our AI sends a friendly text, collects details, and books the job.
+                  Our AI sends a friendly text, collects details, and collects the booking request.
                 </p>
                 <div className="bg-white rounded-lg px-3 py-3 flex flex-col gap-1.5 border border-[#C3D8E3]/50">
                   <div className="flex justify-start">
@@ -305,7 +305,7 @@ function HowItWorksSection() {
 
             <FadeIn delay={240}>
               <div className="bg-[#EAF2F6] rounded-[16px] p-5 border border-[#C3D8E3]/50">
-                <h3 className="font-bold text-[17px] mb-1">You get an alert. Job&apos;s booked.</h3>
+                <h3 className="font-bold text-[17px] mb-1">You get an alert with the request.</h3>
                 <p className="text-[13px] text-[#3B5565] leading-relaxed mb-3">
                   Name, number, issue, preferred time — all waiting for you when you&apos;re free.
                 </p>
@@ -314,7 +314,7 @@ function HowItWorksSection() {
                     <CalendarCheck className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <p className="text-[12px] font-semibold text-[#14532D]">New job booked</p>
+                    <p className="text-[12px] font-semibold text-[#14532D]">New booking request</p>
                     <p className="text-[11px] text-[#166534]">Panel upgrade · Friday 2 PM</p>
                   </div>
                 </div>
@@ -376,9 +376,9 @@ function HandoffSection() {
 function PricingSection() {
   const checks = [
     "Automatic text-back within 60 seconds",
-    "Smart conversation that books appointments",
-    "Dashboard with missed calls and jobs booked",
-    "Instant alerts when a job is booked",
+    "Smart conversation that collects booking requests for you to confirm",
+    "Dashboard with missed calls and booking requests",
+    "Instant alerts when a booking request comes in",
     "No contract — cancel anytime",
   ];
 
@@ -390,8 +390,8 @@ function PricingSection() {
             Simple pricing
           </h2>
           <p className="text-[18px] text-[#3B5565] max-w-[440px] leading-relaxed">
-            One short form, about 10 minutes. Your system is live in 7–10
-            business days.
+            One short form, about 10 minutes. Starter is typically live in 5–7
+            business days, depending on your information and texting approval.
           </p>
         </FadeIn>
 
@@ -410,7 +410,7 @@ function PricingSection() {
             </div>
 
             <p className="text-[13px] text-[#8FA8B8] mb-6 pb-6 border-b border-[#3B5565]">
-              Your first month of service is free. $300 setup refundable within 30 days if no clear results. No contract — cancel anytime.
+              Your first month is free. No genuine booking request within 30 days of launch? We refund the setup fee you paid, up to $300. <a href="/terms" className="underline underline-offset-2">Conditions apply</a>. No contract, cancel anytime.
             </p>
 
             <div className="space-y-3 mb-8">
@@ -426,7 +426,7 @@ function PricingSection() {
 
             <div className="flex items-center gap-2 mb-6 bg-[#1E7B3A]/15 rounded-xl px-4 py-3">
               <Shield className="w-5 h-5 text-[#4ADE80] flex-none" />
-              <span className="text-[13px] text-[#4ADE80] font-medium">$300 setup fee refunded if no clear results in 30 days</span>
+              <span className="text-[13px] text-[#4ADE80] font-medium">Setup fee refund if no genuine booking request in 30 days. Conditions apply.</span>
             </div>
 
             <a

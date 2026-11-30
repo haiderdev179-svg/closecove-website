@@ -7,7 +7,7 @@ export default function TermsPage() {
         <h1>Terms &amp; Conditions</h1>
 
         <p>
-          <strong>Effective Date:</strong> September 10, 2026
+          <strong>Effective Date:</strong> November 30, 2026
         </p>
 
         <p>
@@ -46,16 +46,19 @@ export default function TermsPage() {
             time of agreement.
           </li>
           <li>
-            Setup fees are typically split into two payments (an upfront deposit
-            and a balance on delivery), as confirmed in your proposal.
+            <strong>Starter payments:</strong> $150 before setup starts and $150 at launch. Growth payments are confirmed in your agreement.
           </li>
           <li>
-            Monthly fees begin once your system is live, not before.
+            <strong>Monthly fees:</strong> they begin once your system is live. Starter&apos;s first month after launch is free.
           </li>
           <li>
-            Deposits cover work already performed and are non-refundable once
-            building has started. No further payment is owed if you choose not to
-            continue before delivery.
+            <strong>Delayed launch (Starter):</strong> if we can&apos;t launch within 30 days after receiving your first $150, for reasons you didn&apos;t cause, either side may cancel in writing and we refund that $150.
+          </li>
+          <li>
+            <strong>Deposit:</strong> otherwise, it is non-refundable once building has started, except under the setup fee refund below. You owe nothing further if you cancel before launch.
+          </li>
+          <li>
+            <strong>Setup fee refund (Starter):</strong> we refund the setup fee you paid, up to $300, if there&apos;s no genuine booking request within 30 days of launch. Requests from missed callers or website chat count. Text replies alone, spam, wrong numbers and tests don&apos;t. Email hello@closecove.com within 7 days after the 30 days end, and we&apos;ll pay within 14 days of receiving it. You lose the refund if you turn off call forwarding, remove the website chat or cancel during those 30 days.
           </li>
         </ul>
 

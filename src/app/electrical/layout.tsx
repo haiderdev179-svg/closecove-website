@@ -3,11 +3,11 @@
 export const metadata: Metadata = {
   title: "Missed-call text-back for electricians | CloseCove",
   description:
-    "When you're on a job and can't answer, CloseCove texts the caller back within 60 seconds and books the estimate. $300 setup, no contract, 30-day money-back guarantee.",
+    "When you're on a job and can't answer, CloseCove texts the caller back within 60 seconds and collects the booking request. $300 setup, no contract, conditional 30-day setup fee refund.",
   openGraph: {
     title: "Missed-call text-back for electricians | CloseCove",
     description:
-      "When you're on a job and can't answer, CloseCove texts the caller back within 60 seconds and books the estimate. $300 setup, no contract, 30-day money-back guarantee.",
+      "When you're on a job and can't answer, CloseCove texts the caller back within 60 seconds and collects the booking request. $300 setup, no contract, conditional 30-day setup fee refund.",
     url: "https://www.closecove.com/electrical",
     images: [{ url: "https://closecove.com/images/og-electrical.png", width: 1200, height: 630 }],
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Missed-call text-back for electricians | CloseCove",
     description:
-      "When you're on a job and can't answer, CloseCove texts the caller back within 60 seconds and books the estimate. $300 setup, no contract, 30-day money-back guarantee.",
+      "When you're on a job and can't answer, CloseCove texts the caller back within 60 seconds and collects the booking request. $300 setup, no contract, conditional 30-day setup fee refund.",
     images: ["https://closecove.com/images/og-electrical.png"],
   },
 };

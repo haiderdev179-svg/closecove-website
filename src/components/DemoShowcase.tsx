@@ -79,11 +79,11 @@ export function DemoShowcase() {
                       loop
                       playsInline
                       preload="metadata"
-                      aria-label="Example: CloseCove texts back a missed call, books the appointment, alerts the owner and adds it to the calendar"
+                      aria-label="Example: CloseCove texts back a missed call, collects the booking request, alerts the owner and adds it to the calendar"
                     />
                   </div>
                   <p className="mt-3 text-xs text-zinc-500 dark:text-white/35 text-center">
-                    Example conversation · missed call → booked → owner alerted → on the calendar
+                    Example conversation · missed call → booking request → owner alerted → on the calendar
                   </p>
                 </div>
 

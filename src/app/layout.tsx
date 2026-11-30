@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://closecove.com"),
   title: "CloseCove | Missed-call text-back for local service businesses",
   description:
-    "When you can't answer, CloseCove texts the caller back within 60 seconds and books the appointment. $300 setup, no contract, 30-day money-back guarantee.",
+    "When you can't answer, CloseCove texts the caller back within 60 seconds and collects the booking request. $300 setup, no contract, conditional 30-day setup fee refund.",
   keywords: [
     "Missed Call Text Back",
     "Local Business Automation",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "CloseCove | Missed-call text-back for local service businesses",
     description:
-      "When you can't answer, CloseCove texts the caller back within 60 seconds and books the appointment. $300 setup, no contract, 30-day money-back guarantee.",
+      "When you can't answer, CloseCove texts the caller back within 60 seconds and collects the booking request. $300 setup, no contract, conditional 30-day setup fee refund.",
     url: "https://closecove.com",
     siteName: "CloseCove",
     locale: "en_US",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "CloseCove | Missed-call text-back for local service businesses",
     description:
-      "When you can't answer, CloseCove texts the caller back within 60 seconds and books the appointment. $300 setup, no contract, 30-day money-back guarantee.",
+      "When you can't answer, CloseCove texts the caller back within 60 seconds and collects the booking request. $300 setup, no contract, conditional 30-day setup fee refund.",
     images: ["/images/og-closecove.png"],
   },
   robots: {

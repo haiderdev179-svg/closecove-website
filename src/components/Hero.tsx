@@ -42,7 +42,7 @@ export function Hero() {
 
         {/* Niche Value Proposition */}
         <p className="max-w-2xl mx-auto text-lg sm:text-xl text-zinc-600 dark:text-white/50 font-normal leading-relaxed mb-6 animate-fade-in animation-delay-200">
-          AI that texts back missed callers within 60 seconds and books the job,
+          AI that texts back missed callers within 60 seconds and collects the booking request,
           so fewer leads slip away.
         </p>
 

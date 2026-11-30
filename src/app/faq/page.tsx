@@ -19,7 +19,7 @@ const faqs = [
     question:
       "What if I want to cancel after paying the deposit, before it's finished?",
     answer:
-      "The deposit covers work already completed up to that point and is non-refundable once building has started, but you won't owe anything further if you decide not to continue. No monthly fee ever starts unless your system actually goes live.",
+      "You won't owe anything further. The deposit is non-refundable once building has started, except as our Terms describe for a delayed launch or the setup fee refund.",
   },
   {
     question: "Will this sound robotic to my customers?",
