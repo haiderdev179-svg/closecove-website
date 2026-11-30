@@ -16,6 +16,11 @@ const faqs = [
       "Yes. Service is billed month-to-month with no long-term contract.",
   },
   {
+    question: "Is the setup fee refundable?",
+    answer:
+      "For Starter, yes, under certain conditions. If there's no genuine booking request within 30 days of launch, we refund the setup fee you paid, up to $300. Requests from missed callers or website chat count. Text replies alone, spam, wrong numbers and tests don't. Email hello@closecove.com within 7 days after the 30 days end, and we'll pay within 14 days of receiving it. You lose this refund if you turn off call forwarding, remove the website chat or cancel during those 30 days. For other refunds, such as a delayed launch, see our Terms.",
+  },
+  {
     question:
       "What if I want to cancel after paying the deposit, before it's finished?",
     answer:
