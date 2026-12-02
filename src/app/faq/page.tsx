@@ -13,7 +13,12 @@ const faqs = [
   {
     question: "Can I cancel anytime?",
     answer:
-      "Yes. Service is billed month-to-month with no long-term contract.",
+      "Yes. Monthly service is billed month-to-month with no long-term contract. If you choose yearly, you pay for 12 months upfront, and if you cancel we refund the months you did not use.",
+  },
+  {
+    question: "Is there a yearly discount?",
+    answer:
+      "Yes. Pay yearly and the monthly fee is 20% lower: Starter is $120 a month ($1,440 a year) instead of $150, and Growth is $200 a month ($2,400 a year) instead of $250. The one-time setup fee stays the same, and your first month of Starter service is still free. Use the Monthly / Yearly toggle on the Pricing section to see the prices.",
   },
   {
     question: "Is the setup fee refundable?",

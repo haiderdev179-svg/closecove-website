@@ -7,7 +7,7 @@ export default function TermsPage() {
         <h1>Terms &amp; Conditions</h1>
 
         <p>
-          <strong>Effective Date:</strong> November 30, 2026
+          <strong>Effective Date:</strong> December 2, 2026
         </p>
 
         <p>
@@ -52,6 +52,9 @@ export default function TermsPage() {
             <strong>Monthly fees:</strong> they begin once your system is live. Starter&apos;s first month after launch is free.
           </li>
           <li>
+            <strong>Yearly option:</strong> instead of paying monthly, you can pay for 12 months upfront and get 20% off the monthly fee. Starter is $120 a month ($1,440 a year) and Growth is $200 a month ($2,400 a year). The setup fee stays the same. The year is paid after your free first month. If you cancel, we refund the full months you paid for but will not use.
+          </li>
+          <li>
             <strong>Delayed launch (Starter):</strong> if we can&apos;t launch within 30 days after receiving your first $150, for reasons you didn&apos;t cause, either side may cancel in writing and we refund that $150.
           </li>
           <li>
@@ -67,7 +70,9 @@ export default function TermsPage() {
         <p>
           Monthly service is billed month-to-month with no long-term contract. You
           may cancel at any time; cancellation stops future monthly billing but
-          does not refund amounts already paid for periods already rendered.
+          does not refund amounts already paid for periods already rendered. If
+          you chose the yearly option, we refund the full months you paid for but
+          will not use.
         </p>
 
         <h2>Custom Requests</h2>

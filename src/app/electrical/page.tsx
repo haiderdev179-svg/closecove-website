@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import { FadeIn } from "@/components/FadeIn";
+import { BillingToggle, useBilling, yearlyMonthly, yearlyTotal, money } from "@/components/BillingToggle";
 import {
   Phone,
   PhoneOff,
@@ -374,6 +375,7 @@ function HandoffSection() {
    PRICING
    ═══════════════════════════════════════════════════════════════ */
 function PricingSection() {
+  const billing = useBilling();
   const checks = [
     "Automatic text-back within 60 seconds",
     "Smart conversation that collects booking requests for you to confirm",
@@ -397,6 +399,9 @@ function PricingSection() {
 
         <FadeIn delay={150} className="flex-[1_1_380px]">
           <div className="bg-[#10222F] rounded-[24px] p-8 md:p-10 shadow-2xl shadow-black/20">
+            <div className="mb-6 flex justify-center">
+              <BillingToggle />
+            </div>
             <div className="flex justify-between items-start mb-5">
               <div>
                 <p className="text-[11px] uppercase tracking-[1px] text-[#8FA8B8] mb-1">Setup</p>
@@ -405,12 +410,17 @@ function PricingSection() {
               <div className="w-px bg-[#3B5565] self-stretch mx-4" />
               <div>
                 <p className="text-[11px] uppercase tracking-[1px] text-[#8FA8B8] mb-1">Monthly</p>
-                <p className="font-extrabold text-[42px] leading-none tracking-tight text-white">$150</p>
+                <p className="font-extrabold text-[42px] leading-none tracking-tight text-white">${billing === "yearly" ? yearlyMonthly(150) : 150}</p>
+                {billing === "yearly" && (
+                  <p className="mt-1 text-[12px] text-[#8FA8B8]">
+                    <span className="line-through">$150</span> /mo, billed yearly ({money(yearlyTotal(150))}/year)
+                  </p>
+                )}
               </div>
             </div>
 
             <p className="text-[13px] text-[#8FA8B8] mb-6 pb-6 border-b border-[#3B5565]">
-              Your first month is free. No genuine booking request within 30 days of launch? We refund the setup fee you paid, up to $300. <a href="/terms" className="underline underline-offset-2">Conditions apply</a>. No contract, cancel anytime.
+              Your first month is free. No genuine booking request within 30 days of launch? We refund the setup fee you paid, up to $300. <a href="/terms" className="underline underline-offset-2">Conditions apply</a>. No contract, cancel anytime.{billing === "yearly" && " Yearly is paid upfront for 12 months, and if you cancel we refund the months you did not use."}
             </p>
 
             <div className="space-y-3 mb-8">
@@ -457,6 +467,7 @@ const TIME_SLOTS = [
    FOUNDER + BOOKING FORM
    ═══════════════════════════════════════════════════════════════ */
 function FounderSection() {
+  const billing = useBilling();
   const [formData, setFormData] = useState({
     name: "",
     businessName: "",
@@ -508,7 +519,7 @@ function FounderSection() {
           challenge: formData.challenge,
           smsConsent: formData.smsConsent,
           businessType: "Electrical",
-          selectedTier: "Electrical Funnel — Starter Plan ($300 + $150/mo)",
+          selectedTier: "Electrical Funnel — Starter Plan " + (billing === "yearly" ? "($300 + $120/mo, billed yearly)" : "($300 + $150/mo)"),
         }),
       });
 

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { FadeIn } from "./FadeIn";
+import { BillingToggle, useBilling, yearlyMonthly, yearlyTotal, money } from "./BillingToggle";
 import { Check, ArrowRight } from "lucide-react";
 
 interface PricingProps {
@@ -9,6 +10,7 @@ interface PricingProps {
 }
 
 export function Pricing({ onSelectTier }: PricingProps) {
+  const billing = useBilling();
   const setSpotlightPosition = (event: React.MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
@@ -53,6 +55,12 @@ export function Pricing({ onSelectTier }: PricingProps) {
           </div>
         </FadeIn>
 
+        <FadeIn>
+          <div className="mb-10 flex justify-center">
+            <BillingToggle tone="light" />
+          </div>
+        </FadeIn>
+
         {/* Pricing Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {/* Starter Tier */}
@@ -81,13 +89,15 @@ export function Pricing({ onSelectTier }: PricingProps) {
                     <span className="text-sm text-zinc-500 dark:text-white/40">one-time setup</span>
                   </div>
                   <div className="text-sm text-zinc-800 dark:text-white/60 mt-1 flex items-baseline gap-1">
-                    <span className="font-semibold text-zinc-950 dark:text-white">+$150</span>
-                    <span className="text-zinc-500 dark:text-white/40">/ month hosting & maintenance</span>
+                    <span className="font-semibold text-zinc-950 dark:text-white">+${billing === "yearly" ? yearlyMonthly(150) : 150}</span>
+                    <span className="text-zinc-500 dark:text-white/40">
+                      / month hosting & maintenance{billing === "yearly" && ` · billed yearly (${money(yearlyTotal(150))}/year)`}
+                    </span>
                   </div>
                 </div>
 
                 <p className="text-xs text-zinc-500 dark:text-white/40 mb-6 leading-relaxed">
-                  Your first month is free. No genuine booking request within 30 days of launch? We refund the setup fee you paid, up to $300. <a href="/terms" className="underline underline-offset-2">Conditions apply</a>. No contract, cancel anytime.
+                  Your first month is free. No genuine booking request within 30 days of launch? We refund the setup fee you paid, up to $300. <a href="/terms" className="underline underline-offset-2">Conditions apply</a>. No contract, cancel anytime.{billing === "yearly" && " Yearly is paid upfront for 12 months, and if you cancel we refund the months you did not use."}
                 </p>
 
                 <div className="space-y-3 mb-6">
@@ -148,8 +158,10 @@ export function Pricing({ onSelectTier }: PricingProps) {
                     <span className="text-sm text-zinc-500 dark:text-white/40">one-time setup</span>
                   </div>
                   <div className="text-sm text-zinc-800 dark:text-white/60 mt-1 flex items-baseline gap-1">
-                    <span className="font-semibold text-zinc-950 dark:text-white">+$250</span>
-                    <span className="text-zinc-500 dark:text-white/40">/ month fully managed</span>
+                    <span className="font-semibold text-zinc-950 dark:text-white">+${billing === "yearly" ? yearlyMonthly(250) : 250}</span>
+                    <span className="text-zinc-500 dark:text-white/40">
+                      / month fully managed{billing === "yearly" && ` · billed yearly (${money(yearlyTotal(250))}/year)`}
+                    </span>
                   </div>
                 </div>
 
