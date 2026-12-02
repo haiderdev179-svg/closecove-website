@@ -2,7 +2,7 @@
 
 import React from "react";
 import { FadeIn } from "./FadeIn";
-import { BillingToggle, useBilling, yearlyMonthly, yearlyTotal, money } from "./BillingToggle";
+import { BillingToggle, AnimatedNumber, Reveal, RevealInline, useBilling, yearlyMonthly, yearlyTotal, money } from "./BillingToggle";
 import { Check, ArrowRight } from "lucide-react";
 
 interface PricingProps {
@@ -88,18 +88,21 @@ export function Pricing({ onSelectTier }: PricingProps) {
                     </span>
                     <span className="text-sm text-zinc-500 dark:text-white/40">one-time setup</span>
                   </div>
-                  <div className="text-sm text-zinc-800 dark:text-white/60 mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-                    {billing === "yearly" && <span className="rounded-md bg-red-500/10 px-1.5 py-0.5 text-[13px] font-semibold text-red-600 line-through decoration-2 dark:bg-red-500/15 dark:text-red-400" title="Original monthly price">$150</span>}
-                    <span className="font-semibold text-zinc-950 dark:text-white">+${billing === "yearly" ? yearlyMonthly(150) : 150}</span>
-                    <span className="text-zinc-500 dark:text-white/40">
-                      / month hosting & maintenance{billing === "yearly" && ` · billed yearly (${money(yearlyTotal(150))}/year)`}
-                    </span>
+                  <div className="text-sm text-zinc-800 dark:text-white/60 mt-1 flex flex-wrap items-baseline gap-x-0 gap-y-1">
+                    <RevealInline show={billing === "yearly"}><span className="mr-1.5 rounded-md bg-red-500/10 px-1.5 py-0.5 text-[13px] font-semibold text-red-600 line-through decoration-2 dark:bg-red-500/15 dark:text-red-400" title="Original monthly price">$150</span></RevealInline>
+                    <span className="mr-1.5 font-semibold text-zinc-950 dark:text-white">+$<AnimatedNumber value={billing === "yearly" ? yearlyMonthly(150) : 150} /></span>
+                    <span className="text-zinc-500 dark:text-white/40">/ month hosting & maintenance</span>
                   </div>
+                  <Reveal show={billing === "yearly"}>
+                    <div className="pt-1 text-xs text-zinc-500 dark:text-white/40">Billed yearly: {money(yearlyTotal(150))} a year</div>
+                  </Reveal>
                 </div>
 
-                <p className="text-xs text-zinc-500 dark:text-white/40 mb-6 leading-relaxed">
-                  Your first month is free. No genuine booking request within 30 days of launch? We refund the setup fee you paid, up to $300. <a href="/terms" className="underline underline-offset-2">Conditions apply</a>. No contract, cancel anytime.{billing === "yearly" && " Yearly is paid upfront for 12 months, and if you cancel we refund the months you did not use."}
-                </p>
+                <div className="text-xs text-zinc-500 dark:text-white/40 mb-6 leading-relaxed">
+                  Your first month is free. No genuine booking request within 30 days of launch? We refund the setup fee you paid, up to $300. <a href="/terms" className="underline underline-offset-2">Conditions apply</a>. No contract, cancel anytime.<Reveal show={billing === "yearly"}>
+                    <span className="block pt-2">Yearly is paid upfront for 12 months, and if you cancel we refund the months you did not use.</span>
+                  </Reveal>
+                </div>
 
                 <div className="space-y-3 mb-6">
                   <div className="text-xs uppercase tracking-wider text-zinc-500 dark:text-white/40 font-medium">
@@ -158,13 +161,14 @@ export function Pricing({ onSelectTier }: PricingProps) {
                     </span>
                     <span className="text-sm text-zinc-500 dark:text-white/40">one-time setup</span>
                   </div>
-                  <div className="text-sm text-zinc-800 dark:text-white/60 mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-                    {billing === "yearly" && <span className="rounded-md bg-red-500/10 px-1.5 py-0.5 text-[13px] font-semibold text-red-600 line-through decoration-2 dark:bg-red-500/15 dark:text-red-400" title="Original monthly price">$250</span>}
-                    <span className="font-semibold text-zinc-950 dark:text-white">+${billing === "yearly" ? yearlyMonthly(250) : 250}</span>
-                    <span className="text-zinc-500 dark:text-white/40">
-                      / month fully managed{billing === "yearly" && ` · billed yearly (${money(yearlyTotal(250))}/year)`}
-                    </span>
+                  <div className="text-sm text-zinc-800 dark:text-white/60 mt-1 flex flex-wrap items-baseline gap-x-0 gap-y-1">
+                    <RevealInline show={billing === "yearly"}><span className="mr-1.5 rounded-md bg-red-500/10 px-1.5 py-0.5 text-[13px] font-semibold text-red-600 line-through decoration-2 dark:bg-red-500/15 dark:text-red-400" title="Original monthly price">$250</span></RevealInline>
+                    <span className="mr-1.5 font-semibold text-zinc-950 dark:text-white">+$<AnimatedNumber value={billing === "yearly" ? yearlyMonthly(250) : 250} /></span>
+                    <span className="text-zinc-500 dark:text-white/40">/ month fully managed</span>
                   </div>
+                  <Reveal show={billing === "yearly"}>
+                    <div className="pt-1 text-xs text-zinc-500 dark:text-white/40">Billed yearly: {money(yearlyTotal(250))} a year</div>
+                  </Reveal>
                 </div>
 
                 <div className="space-y-3 mb-6">
