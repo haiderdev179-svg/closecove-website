@@ -88,7 +88,8 @@ export function Pricing({ onSelectTier }: PricingProps) {
                     </span>
                     <span className="text-sm text-zinc-500 dark:text-white/40">one-time setup</span>
                   </div>
-                  <div className="text-sm text-zinc-800 dark:text-white/60 mt-1 flex items-baseline gap-1">
+                  <div className="text-sm text-zinc-800 dark:text-white/60 mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                    {billing === "yearly" && <span className="rounded-md bg-red-500/10 px-1.5 py-0.5 text-[13px] font-semibold text-red-600 line-through decoration-2 dark:bg-red-500/15 dark:text-red-400" title="Original monthly price">$150</span>}
                     <span className="font-semibold text-zinc-950 dark:text-white">+${billing === "yearly" ? yearlyMonthly(150) : 150}</span>
                     <span className="text-zinc-500 dark:text-white/40">
                       / month hosting & maintenance{billing === "yearly" && ` · billed yearly (${money(yearlyTotal(150))}/year)`}
@@ -157,7 +158,8 @@ export function Pricing({ onSelectTier }: PricingProps) {
                     </span>
                     <span className="text-sm text-zinc-500 dark:text-white/40">one-time setup</span>
                   </div>
-                  <div className="text-sm text-zinc-800 dark:text-white/60 mt-1 flex items-baseline gap-1">
+                  <div className="text-sm text-zinc-800 dark:text-white/60 mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                    {billing === "yearly" && <span className="rounded-md bg-red-500/10 px-1.5 py-0.5 text-[13px] font-semibold text-red-600 line-through decoration-2 dark:bg-red-500/15 dark:text-red-400" title="Original monthly price">$250</span>}
                     <span className="font-semibold text-zinc-950 dark:text-white">+${billing === "yearly" ? yearlyMonthly(250) : 250}</span>
                     <span className="text-zinc-500 dark:text-white/40">
                       / month fully managed{billing === "yearly" && ` · billed yearly (${money(yearlyTotal(250))}/year)`}

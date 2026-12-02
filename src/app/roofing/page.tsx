@@ -410,8 +410,8 @@ function PricingSection() {
                 <p className="text-[11px] uppercase tracking-[1px] text-[#8FA8B8] mb-1">Monthly</p>
                 <p className="font-extrabold text-[42px] leading-none tracking-tight text-white">${billing === "yearly" ? yearlyMonthly(150) : 150}</p>
                 {billing === "yearly" && (
-                  <p className="mt-1 text-[12px] text-[#8FA8B8]">
-                    <span className="line-through">$150</span> /mo, billed yearly ({money(yearlyTotal(150))}/year)
+                  <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] text-[#8FA8B8]">
+                    <span className="rounded-md bg-red-500/15 px-1.5 py-0.5 text-[12px] font-semibold text-red-400 line-through decoration-2" title="Original monthly price">$150</span> /mo, billed yearly ({money(yearlyTotal(150))}/year)
                   </p>
                 )}
               </div>

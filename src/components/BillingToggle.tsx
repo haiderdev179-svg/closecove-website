@@ -51,7 +51,9 @@ export function BillingToggle({ tone = "dark" }: { tone?: "dark" | "light" }) {
         {item("monthly", "Monthly")}
         {item("yearly", "Yearly")}
       </div>
-      <span className="rounded-full bg-[#1E7B3A]/20 px-2.5 py-1 text-[11px] font-bold text-[#4ADE80]">Save {YEARLY_DISCOUNT_PERCENT}%</span>
+      <span className={"rounded-full px-2.5 py-1 text-[11px] font-bold " + (tone === "light" ? "bg-[#16A34A] text-white shadow-sm" : "bg-[#1E7B3A]/20 text-[#4ADE80]")}>
+        Save {YEARLY_DISCOUNT_PERCENT}%
+      </span>
     </div>
   );
 }
