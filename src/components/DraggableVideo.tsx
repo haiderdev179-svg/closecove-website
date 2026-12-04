@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Play, X } from "lucide-react";
+import { Maximize, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 
 const W = 88; // button width (circle + label)
 const H = 88; // button height
@@ -101,14 +101,82 @@ export default function DraggableVideo() {
             >
               <X className="h-5 w-5" />
             </button>
-            <div className="overflow-hidden rounded-2xl border border-zinc-200 shadow-[0_8px_40px_rgba(0,0,0,0.12)]">
-              <video className="block aspect-video h-auto w-full" controls autoPlay playsInline aria-label="CloseCove explainer video">
-              <source src="/videos/closecove-explainer-web.mp4" type="video/mp4" />
-            </video>
-            </div>
+            <PopupVideo />
           </div>
         </div>
       )}
     </>
+  );
+}
+
+const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+
+/** The explainer with our own flat control bar under the picture (no dark fade over the video). */
+function PopupVideo() {
+  const wrap = useRef<HTMLDivElement>(null);
+  const vid = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
+  const [muted, setMuted] = useState(false);
+  const [time, setTime] = useState(0);
+  const [dur, setDur] = useState(0);
+
+  const toggle = () => {
+    const v = vid.current;
+    if (!v) return;
+    if (v.paused) v.play().catch(() => {});
+    else v.pause();
+  };
+
+  return (
+    <div ref={wrap} className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_8px_40px_rgba(0,0,0,0.12)]">
+      <video
+        ref={vid}
+        className="block aspect-video h-auto w-full cursor-pointer"
+        autoPlay
+        playsInline
+        aria-label="CloseCove explainer video"
+        onClick={toggle}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
+      >
+        <source src="/videos/closecove-explainer-web.mp4" type="video/mp4" />
+      </video>
+      <div className="flex items-center gap-3 bg-white px-4 py-2.5 text-[#10222F]">
+        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100">
+          {playing ? <Pause className="h-4 w-4 fill-[#10222F]" /> : <Play className="ml-0.5 h-4 w-4 fill-[#10222F]" />}
+        </button>
+        <input
+          type="range"
+          min={0}
+          max={dur || 0}
+          step={0.1}
+          value={time}
+          aria-label="Seek"
+          onChange={(e) => {
+            if (vid.current) vid.current.currentTime = Number(e.target.value);
+          }}
+          className="h-1 flex-1 cursor-pointer accent-[#F26A21]"
+        />
+        <span className="w-[84px] text-right text-xs tabular-nums text-[#3B5565]">
+          {fmt(time)} / {fmt(dur)}
+        </span>
+        <button
+          type="button"
+          aria-label={muted ? "Unmute" : "Mute"}
+          onClick={() => {
+            if (vid.current) vid.current.muted = !muted;
+            setMuted(!muted);
+          }}
+          className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100"
+        >
+          {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+        </button>
+        <button type="button" aria-label="Full screen" onClick={() => wrap.current?.requestFullscreen?.()} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100">
+          <Maximize className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
   );
 }
