@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Maximize, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 
 // Button size (circle + label): smaller on phones
-const sizeFor = () => (document.documentElement.clientWidth < 640 ? { W: 72, H: 74, MARGIN: 14 } : { W: 88, H: 88, MARGIN: 28 });
+const sizeFor = () => (document.documentElement.clientWidth < 640 ? { W: 60, H: 62, MARGIN: 12 } : { W: 88, H: 88, MARGIN: 28 });
 
 /** A floating play button you can drag anywhere. A click (not a drag) opens the explainer video. */
 export default function DraggableVideo() {
@@ -74,18 +74,18 @@ export default function DraggableVideo() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (drag.current.active = false)}
-        style={{ left: pos.x, top: pos.y, width: compact ? 72 : 88, height: compact ? 74 : 88, touchAction: "none" }}
+        style={{ left: pos.x, top: pos.y, width: compact ? 60 : 88, height: compact ? 62 : 88, touchAction: "none" }}
         className="fixed z-[60] flex cursor-grab flex-col items-center gap-1.5 transition-transform hover:scale-105 active:cursor-grabbing"
       >
-        <span className="relative h-12 w-12 flex-none sm:h-16 sm:w-16">
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#F26A21] opacity-30" />
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#F26A21] opacity-20" style={{ animationDelay: "0.7s" }} />
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#F26A21] opacity-10" style={{ animationDelay: "1.4s" }} />
-          <span className="absolute inset-0 flex items-center justify-center rounded-full border-[3px] border-white bg-accent shadow-lg shadow-black/25 sm:border-4">
-            <Play className="ml-0.5 h-5 w-5 fill-white text-white sm:h-7 sm:w-7" />
+        <span className="relative h-10 w-10 flex-none sm:h-16 sm:w-16">
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#F26A21] opacity-20 sm:opacity-30" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 hidden animate-ping rounded-full bg-[#F26A21] opacity-20 sm:block" style={{ animationDelay: "0.7s" }} />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 hidden animate-ping rounded-full bg-[#F26A21] opacity-10 sm:block" style={{ animationDelay: "1.4s" }} />
+          <span className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-white bg-accent shadow-lg shadow-black/25 sm:border-4">
+            <Play className="ml-0.5 h-4 w-4 fill-white text-white sm:h-7 sm:w-7" />
           </span>
         </span>
-        <span className="whitespace-nowrap rounded-full bg-[#10222F] px-1.5 py-px text-[9px] font-medium text-white sm:px-2 sm:py-0.5 sm:text-[10px]">
+        <span className="whitespace-nowrap rounded-full bg-[#10222F] px-1.5 py-px text-[8px] font-medium text-white sm:px-2 sm:py-0.5 sm:text-[10px]">
           Click to watch
         </span>
       </button>
