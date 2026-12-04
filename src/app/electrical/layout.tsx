@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import DraggableVideo from "@/components/DraggableVideo";
 
 export const metadata: Metadata = {
   title: "Missed-call text-back for electricians | CloseCove",
@@ -22,6 +23,11 @@ export const metadata: Metadata = {
 };
 
 export default function ElectricalLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <DraggableVideo />
+    </>
+  );
 }
 
