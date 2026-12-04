@@ -3,27 +3,32 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Maximize, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 
-const W = 88; // button width (circle + label)
-const H = 88; // button height
-const MARGIN = 28;
+// Button size (circle + label): smaller on phones
+const sizeFor = () => (document.documentElement.clientWidth < 640 ? { W: 72, H: 74, MARGIN: 14 } : { W: 88, H: 88, MARGIN: 28 });
 
 /** A floating play button you can drag anywhere. A click (not a drag) opens the explainer video. */
 export default function DraggableVideo() {
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
   const drag = useRef({ active: false, moved: false, startX: 0, startY: 0, originX: 0, originY: 0 });
 
   useEffect(() => {
-    setPos({ x: document.documentElement.clientWidth - W - MARGIN, y: document.documentElement.clientHeight - H - MARGIN - 8 });
-    const onResize = () =>
+    const first = sizeFor();
+    setCompact(document.documentElement.clientWidth < 640);
+    setPos({ x: document.documentElement.clientWidth - first.W - first.MARGIN, y: document.documentElement.clientHeight - first.H - first.MARGIN - 8 });
+    const onResize = () => {
+      const { W, H, MARGIN } = sizeFor();
+      setCompact(document.documentElement.clientWidth < 640);
       setPos((p) =>
         p
           ? {
-              x: Math.min(p.x, document.documentElement.clientWidth - W - MARGIN),
-              y: Math.min(p.y, document.documentElement.clientHeight - H - MARGIN),
+              x: Math.max(0, Math.min(p.x, document.documentElement.clientWidth - W - MARGIN / 2)),
+              y: Math.max(0, Math.min(p.y, document.documentElement.clientHeight - H - MARGIN / 2)),
             }
           : p
       );
+    };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -48,6 +53,7 @@ export default function DraggableVideo() {
     const dy = e.clientY - d.startY;
     if (!d.moved && Math.hypot(dx, dy) < 6) return; // small movement still counts as a click
     d.moved = true;
+    const { W, H, MARGIN } = sizeFor();
     setPos({
       x: Math.max(MARGIN / 2, Math.min(document.documentElement.clientWidth - W - MARGIN / 2, d.originX + dx)),
       y: Math.max(MARGIN / 2, Math.min(document.documentElement.clientHeight - H - MARGIN / 2, d.originY + dy)),
@@ -68,18 +74,18 @@ export default function DraggableVideo() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (drag.current.active = false)}
-        style={{ left: pos.x, top: pos.y, width: W, height: H, touchAction: "none" }}
+        style={{ left: pos.x, top: pos.y, width: compact ? 72 : 88, height: compact ? 74 : 88, touchAction: "none" }}
         className="fixed z-[60] flex cursor-grab flex-col items-center gap-1.5 transition-transform hover:scale-105 active:cursor-grabbing"
       >
-        <span className="relative h-16 w-16 flex-none">
+        <span className="relative h-12 w-12 flex-none sm:h-16 sm:w-16">
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#F26A21] opacity-30" />
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#F26A21] opacity-20" style={{ animationDelay: "0.7s" }} />
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#F26A21] opacity-10" style={{ animationDelay: "1.4s" }} />
-          <span className="absolute inset-0 flex items-center justify-center rounded-full border-4 border-white bg-accent shadow-lg shadow-black/25">
-            <Play className="ml-0.5 h-7 w-7 fill-white text-white" />
+          <span className="absolute inset-0 flex items-center justify-center rounded-full border-[3px] border-white bg-accent shadow-lg shadow-black/25 sm:border-4">
+            <Play className="ml-0.5 h-5 w-5 fill-white text-white sm:h-7 sm:w-7" />
           </span>
         </span>
-        <span className="whitespace-nowrap rounded-full bg-[#10222F] px-2 py-0.5 text-[10px] font-medium text-white">
+        <span className="whitespace-nowrap rounded-full bg-[#10222F] px-1.5 py-px text-[9px] font-medium text-white sm:px-2 sm:py-0.5 sm:text-[10px]">
           Click to watch
         </span>
       </button>
