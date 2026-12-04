@@ -113,6 +113,8 @@ const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).p
 
 /** The explainer with our own flat control bar under the picture (no dark fade over the video). */
 function PopupVideo() {
+  // Phones get the portrait (vertical) version; this only renders after a click, so window is available.
+  const [portrait] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches);
   const wrap = useRef<HTMLDivElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
@@ -139,10 +141,10 @@ function PopupVideo() {
   };
 
   return (
-    <div ref={wrap} className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_8px_40px_rgba(0,0,0,0.12)]">
+    <div ref={wrap} className={`overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_8px_40px_rgba(0,0,0,0.12)] ${portrait ? "mx-auto w-fit max-w-full" : ""}`}>
       <video
         ref={vid}
-        className="block aspect-video h-auto w-full cursor-pointer"
+        className={portrait ? "mx-auto block aspect-[9/16] h-[calc(100dvh-170px)] max-h-[640px] w-auto max-w-full cursor-pointer" : "block aspect-video h-auto w-full cursor-pointer"}
         autoPlay
         playsInline
         preload="auto"
@@ -153,7 +155,7 @@ function PopupVideo() {
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
       >
-        <source src="/videos/closecove-explainer-web.mp4#t=0.1" type="video/mp4" />
+        <source key={portrait ? "p" : "l"} src={(portrait ? "/videos/closecove-explainer-portrait.mp4" : "/videos/closecove-explainer-web.mp4") + "#t=0.1"} type="video/mp4" />
       </video>
       <div className="flex items-center gap-1.5 bg-white px-3 py-2.5 text-[#10222F] sm:gap-3 sm:px-4">
         <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100">
