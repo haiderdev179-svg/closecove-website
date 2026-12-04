@@ -120,6 +120,17 @@ function PopupVideo() {
   const [time, setTime] = useState(0);
   const [dur, setDur] = useState(0);
 
+  // Phones often refuse to autoplay with sound. Try with sound first, then muted, and show the true state.
+  useEffect(() => {
+    const v = vid.current;
+    if (!v) return;
+    v.play().catch(() => {
+      v.muted = true;
+      setMuted(true);
+      v.play().catch(() => setPlaying(false));
+    });
+  }, []);
+
   const toggle = () => {
     const v = vid.current;
     if (!v) return;
@@ -134,6 +145,7 @@ function PopupVideo() {
         className="block aspect-video h-auto w-full cursor-pointer"
         autoPlay
         playsInline
+        preload="auto"
         aria-label="CloseCove explainer video"
         onClick={toggle}
         onPlay={() => setPlaying(true)}
@@ -141,9 +153,9 @@ function PopupVideo() {
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
       >
-        <source src="/videos/closecove-explainer-web.mp4" type="video/mp4" />
+        <source src="/videos/closecove-explainer-web.mp4#t=0.1" type="video/mp4" />
       </video>
-      <div className="flex items-center gap-3 bg-white px-4 py-2.5 text-[#10222F]">
+      <div className="flex items-center gap-1.5 bg-white px-3 py-2.5 text-[#10222F] sm:gap-3 sm:px-4">
         <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100">
           {playing ? <Pause className="h-4 w-4 fill-[#10222F]" /> : <Play className="ml-0.5 h-4 w-4 fill-[#10222F]" />}
         </button>
@@ -157,9 +169,9 @@ function PopupVideo() {
           onChange={(e) => {
             if (vid.current) vid.current.currentTime = Number(e.target.value);
           }}
-          className="h-1 flex-1 cursor-pointer accent-[#F26A21]"
+          className="h-1 min-w-0 flex-1 cursor-pointer accent-[#F26A21]"
         />
-        <span className="w-[84px] text-right text-xs tabular-nums text-[#3B5565]">
+        <span className="whitespace-nowrap text-right text-[11px] tabular-nums text-[#3B5565] sm:w-[84px] sm:text-xs">
           {fmt(time)} / {fmt(dur)}
         </span>
         <button
