@@ -3,7 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Play, X } from "lucide-react";
 
-const SIZE = 64;
+const W = 112; // button width (circle + label)
+const H = 96; // button height
 const MARGIN = 16;
 
 /** A floating play button you can drag anywhere. A click (not a drag) opens the explainer video. */
@@ -13,13 +14,13 @@ export default function DraggableVideo() {
   const drag = useRef({ active: false, moved: false, startX: 0, startY: 0, originX: 0, originY: 0 });
 
   useEffect(() => {
-    setPos({ x: window.innerWidth - SIZE - MARGIN, y: window.innerHeight - SIZE - MARGIN - 8 });
+    setPos({ x: window.innerWidth - W - MARGIN, y: window.innerHeight - H - MARGIN - 8 });
     const onResize = () =>
       setPos((p) =>
         p
           ? {
-              x: Math.min(p.x, window.innerWidth - SIZE - MARGIN),
-              y: Math.min(p.y, window.innerHeight - SIZE - MARGIN),
+              x: Math.min(p.x, window.innerWidth - W - MARGIN),
+              y: Math.min(p.y, window.innerHeight - H - MARGIN),
             }
           : p
       );
@@ -48,8 +49,8 @@ export default function DraggableVideo() {
     if (!d.moved && Math.hypot(dx, dy) < 6) return; // small movement still counts as a click
     d.moved = true;
     setPos({
-      x: Math.max(MARGIN / 2, Math.min(window.innerWidth - SIZE - MARGIN / 2, d.originX + dx)),
-      y: Math.max(MARGIN / 2, Math.min(window.innerHeight - SIZE - MARGIN / 2, d.originY + dy)),
+      x: Math.max(MARGIN / 2, Math.min(window.innerWidth - W - MARGIN / 2, d.originX + dx)),
+      y: Math.max(MARGIN / 2, Math.min(window.innerHeight - H - MARGIN / 2, d.originY + dy)),
     });
   };
   const onPointerUp = () => {
@@ -67,10 +68,15 @@ export default function DraggableVideo() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (drag.current.active = false)}
-        style={{ left: pos.x, top: pos.y, width: SIZE, height: SIZE, touchAction: "none" }}
-        className="fixed z-[60] flex cursor-grab items-center justify-center rounded-full bg-accent text-white shadow-xl shadow-black/30 ring-4 ring-white/70 transition-transform hover:scale-110 active:cursor-grabbing"
+        style={{ left: pos.x, top: pos.y, width: W, height: H, touchAction: "none" }}
+        className="fixed z-[60] flex cursor-grab flex-col items-center gap-1.5 transition-transform hover:scale-105 active:cursor-grabbing"
       >
-        <Play className="ml-0.5 h-7 w-7 fill-white" />
+        <span className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-[#10222F] bg-accent shadow-lg shadow-black/25">
+          <Play className="ml-0.5 h-7 w-7 fill-[#10222F] text-[#10222F]" />
+        </span>
+        <span className="whitespace-nowrap rounded-full bg-[#10222F] px-3 py-1 text-xs font-medium text-white">
+          Click to watch
+        </span>
       </button>
 
       {open && (
