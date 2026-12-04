@@ -3,9 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Play, X } from "lucide-react";
 
-const W = 112; // button width (circle + label)
-const H = 96; // button height
-const MARGIN = 16;
+const W = 88; // button width (circle + label)
+const H = 88; // button height
+const MARGIN = 28;
 
 /** A floating play button you can drag anywhere. A click (not a drag) opens the explainer video. */
 export default function DraggableVideo() {
@@ -14,13 +14,13 @@ export default function DraggableVideo() {
   const drag = useRef({ active: false, moved: false, startX: 0, startY: 0, originX: 0, originY: 0 });
 
   useEffect(() => {
-    setPos({ x: window.innerWidth - W - MARGIN, y: window.innerHeight - H - MARGIN - 8 });
+    setPos({ x: document.documentElement.clientWidth - W - MARGIN, y: document.documentElement.clientHeight - H - MARGIN - 8 });
     const onResize = () =>
       setPos((p) =>
         p
           ? {
-              x: Math.min(p.x, window.innerWidth - W - MARGIN),
-              y: Math.min(p.y, window.innerHeight - H - MARGIN),
+              x: Math.min(p.x, document.documentElement.clientWidth - W - MARGIN),
+              y: Math.min(p.y, document.documentElement.clientHeight - H - MARGIN),
             }
           : p
       );
@@ -49,8 +49,8 @@ export default function DraggableVideo() {
     if (!d.moved && Math.hypot(dx, dy) < 6) return; // small movement still counts as a click
     d.moved = true;
     setPos({
-      x: Math.max(MARGIN / 2, Math.min(window.innerWidth - W - MARGIN / 2, d.originX + dx)),
-      y: Math.max(MARGIN / 2, Math.min(window.innerHeight - H - MARGIN / 2, d.originY + dy)),
+      x: Math.max(MARGIN / 2, Math.min(document.documentElement.clientWidth - W - MARGIN / 2, d.originX + dx)),
+      y: Math.max(MARGIN / 2, Math.min(document.documentElement.clientHeight - H - MARGIN / 2, d.originY + dy)),
     });
   };
   const onPointerUp = () => {
@@ -71,10 +71,15 @@ export default function DraggableVideo() {
         style={{ left: pos.x, top: pos.y, width: W, height: H, touchAction: "none" }}
         className="fixed z-[60] flex cursor-grab flex-col items-center gap-1.5 transition-transform hover:scale-105 active:cursor-grabbing"
       >
-        <span className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-[#10222F] bg-accent shadow-lg shadow-black/25">
-          <Play className="ml-0.5 h-7 w-7 fill-[#10222F] text-[#10222F]" />
+        <span className="relative h-16 w-16 flex-none">
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#F26A21] opacity-30" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#F26A21] opacity-20" style={{ animationDelay: "0.7s" }} />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#F26A21] opacity-10" style={{ animationDelay: "1.4s" }} />
+          <span className="absolute inset-0 flex items-center justify-center rounded-full border-4 border-white bg-accent shadow-lg shadow-black/25">
+            <Play className="ml-0.5 h-7 w-7 fill-white text-white" />
+          </span>
         </span>
-        <span className="whitespace-nowrap rounded-full bg-[#10222F] px-3 py-1 text-xs font-medium text-white">
+        <span className="whitespace-nowrap rounded-full bg-[#10222F] px-2 py-0.5 text-[10px] font-medium text-white">
           Click to watch
         </span>
       </button>
@@ -96,9 +101,11 @@ export default function DraggableVideo() {
             >
               <X className="h-5 w-5" />
             </button>
-            <video className="aspect-video w-full rounded-xl bg-black" controls autoPlay playsInline>
+            <div className="overflow-hidden rounded-2xl border border-zinc-200 shadow-[0_8px_40px_rgba(0,0,0,0.12)]">
+              <video className="block aspect-video h-auto w-full" controls autoPlay playsInline aria-label="CloseCove explainer video">
               <source src="/videos/closecove-explainer-web.mp4" type="video/mp4" />
             </video>
+            </div>
           </div>
         </div>
       )}
