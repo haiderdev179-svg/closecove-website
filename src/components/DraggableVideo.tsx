@@ -121,6 +121,23 @@ function PopupVideo() {
   const [muted, setMuted] = useState(false);
   const [time, setTime] = useState(0);
   const [dur, setDur] = useState(0);
+  const [fs, setFs] = useState(false);
+
+  useEffect(() => {
+    const onFs = () => setFs(document.fullscreenElement === wrap.current);
+    document.addEventListener("fullscreenchange", onFs);
+    return () => document.removeEventListener("fullscreenchange", onFs);
+  }, []);
+
+  const goFullscreen = () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.();
+      return;
+    }
+    const el = wrap.current;
+    if (el?.requestFullscreen) el.requestFullscreen().catch(() => {});
+    else (vid.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null)?.webkitEnterFullscreen?.(); // iPhone
+  };
 
   // Phones often refuse to autoplay with sound. Try with sound first, then muted, and show the true state.
   useEffect(() => {
@@ -141,10 +158,10 @@ function PopupVideo() {
   };
 
   return (
-    <div ref={wrap} className={`overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_8px_40px_rgba(0,0,0,0.12)] ${portrait ? "mx-auto w-fit max-w-full" : ""}`}>
+    <div ref={wrap} className={fs ? "flex h-screen w-screen flex-col bg-black" : `overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_8px_40px_rgba(0,0,0,0.12)] ${portrait ? "mx-auto w-fit max-w-full" : ""}`}>
       <video
         ref={vid}
-        className={portrait ? "mx-auto block aspect-[9/16] h-[calc(100dvh-170px)] max-h-[640px] w-auto max-w-full cursor-pointer" : "block aspect-video h-auto w-full cursor-pointer"}
+        className={fs ? "min-h-0 w-full flex-1 cursor-pointer bg-black object-contain" : portrait ? "mx-auto block aspect-[9/16] h-[calc(100dvh-170px)] max-h-[640px] w-auto max-w-full cursor-pointer" : "block aspect-video h-auto w-full cursor-pointer"}
         autoPlay
         playsInline
         preload="auto"
@@ -157,9 +174,9 @@ function PopupVideo() {
       >
         <source key={portrait ? "p" : "l"} src={(portrait ? "/videos/closecove-explainer-portrait.mp4" : "/videos/closecove-explainer-web.mp4") + "#t=0.1"} type="video/mp4" />
       </video>
-      <div className="flex items-center gap-1.5 bg-white px-3 py-2.5 text-[#10222F] sm:gap-3 sm:px-4">
-        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100">
-          {playing ? <Pause className="h-4 w-4 fill-[#10222F]" /> : <Play className="ml-0.5 h-4 w-4 fill-[#10222F]" />}
+      <div className={`flex items-center gap-1.5 px-3 py-2.5 sm:gap-3 sm:px-4 ${fs ? "bg-black text-white" : "bg-white text-[#10222F]"}`}>
+        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-500/20">
+          {playing ? <Pause className="h-4 w-4 fill-current" /> : <Play className="ml-0.5 h-4 w-4 fill-current" />}
         </button>
         <input
           type="range"
@@ -183,11 +200,11 @@ function PopupVideo() {
             if (vid.current) vid.current.muted = !muted;
             setMuted(!muted);
           }}
-          className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100"
+          className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-500/20"
         >
           {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
         </button>
-        <button type="button" aria-label="Full screen" onClick={() => wrap.current?.requestFullscreen?.()} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100">
+        <button type="button" aria-label="Full screen" onClick={goFullscreen} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-500/20">
           <Maximize className="h-4 w-4" />
         </button>
       </div>
