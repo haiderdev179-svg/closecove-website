@@ -24,9 +24,11 @@ export function Hero() {
       <div className="absolute -top-48 -right-48 w-96 h-96 rounded-full bg-gradient-to-br from-orange-400/10 to-transparent blur-3xl opacity-50 pointer-events-none" />
       <div className="absolute top-1/4 -left-40 w-80 h-80 rounded-full bg-gradient-to-br from-amber-500/8 to-transparent blur-3xl opacity-50 pointer-events-none" />
 
-      <div className="max-w-4xl mx-auto text-center relative z-10">
-        <HolidayBanner className="mb-10" />
+      <div className="max-w-[1104px] mx-auto relative z-10 mb-10">
+        <HolidayBanner />
+      </div>
 
+      <div className="max-w-4xl mx-auto text-center relative z-10">
         {/* Subtitle / positioning pill */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.05] backdrop-blur-sm text-xs uppercase tracking-widest mb-8 animate-fade-in shadow-sm dark:shadow-none transition-all duration-300 font-semibold">
           <span className="w-2 h-2 rounded-full bg-accent animate-pulse shadow-[0_0_10px_3px_rgba(242,106,33,0.7)]" />

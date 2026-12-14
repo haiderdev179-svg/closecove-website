@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./HolidayOffer.module.css";
 
 // $100 off the setup fee until the end of December 31, 2026, US Eastern. Everything here switches itself off after that.
@@ -44,10 +45,97 @@ export function SetupPrice({ base, tone = "light" }: { base: number; tone?: "lig
 const LIGHTS = ["#ff5a4f", "#ffd166", "#4cc9f0", "#7ae582"];
 const CONFETTI = ["#F26A21", "#ffd166", "#4cc9f0", "#7ae582", "#ffffff"];
 
+type Piece = { kind: "pop" | "rain"; style: React.CSSProperties };
+
+// A burst from the gift box plus confetti raining over the whole screen, menu bar included.
+function makeParty(from: DOMRect): Piece[] {
+  const x = from.left + from.width / 2;
+  const y = from.top + from.height / 2;
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const rand = (min: number, max: number) => min + Math.random() * (max - min);
+  const piece = (kind: Piece["kind"], i: number, extra: Record<string, string | number>): Piece => {
+    const size = rand(7, 12);
+    return {
+      kind,
+      style: {
+        width: size,
+        height: i % 3 === 0 ? size : size * 1.6,
+        borderRadius: i % 3 === 0 ? "50%" : 2,
+        background: CONFETTI[i % 4],
+        ...extra,
+      } as React.CSSProperties,
+    };
+  };
+  const few = width < 600;
+  return [
+    ...Array.from({ length: few ? 50 : 110 }, (_, i) =>
+      piece("pop", i, {
+        left: x,
+        top: y,
+        "--x": `${rand(0, width) - x}px`,
+        "--y": `${rand(0, height * 0.75) - y}px`,
+        animationDuration: `${rand(1.8, 2.8)}s`,
+      })
+    ),
+    ...Array.from({ length: few ? 60 : 140 }, (_, i) =>
+      piece("rain", i, {
+        left: rand(0, width),
+        top: -20,
+        "--x": `${rand(-80, 80)}px`,
+        "--y": `${height + 40}px`,
+        animationDuration: `${rand(2, 3.4)}s`,
+        animationDelay: `${rand(0, 0.9)}s`,
+      })
+    ),
+  ];
+}
+
+// Shown once the box is open: the old setup fee gets crossed out and the number counts down to the new one.
+function DropPrice({ plan, base }: { plan: string; base: number }) {
+  const [value, setValue] = useState(base);
+
+  useEffect(() => {
+    let frame = 0;
+    let begin = 0;
+    const step = (now: number) => {
+      if (!begin) begin = now;
+      const t = Math.min(1, Math.max(0, (now - begin - 700) / 1100));
+      setValue(Math.round(base - OFFER_AMOUNT * t));
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [base]);
+
+  return (
+    <div className={styles.tag}>
+      <span className={styles.string} aria-hidden="true" />
+      <div className={styles.tagBody}>
+        <span className="text-[11px]">{plan} setup</span>
+        <s className={styles.old}>${base}</s>
+        <strong aria-label={`$${base - OFFER_AMOUNT}`}>${value}</strong>
+      </div>
+    </div>
+  );
+}
+
 export function HolidayBanner({ className = "" }: { className?: string }) {
   const active = useHolidayOffer();
   const [left, setLeft] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
+  const [party, setParty] = useState<Piece[]>([]);
+
+  useEffect(() => {
+    if (!party.length) return;
+    const timer = setTimeout(() => setParty([]), 4500);
+    return () => clearTimeout(timer);
+  }, [party]);
+
+  const toggleGift = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setParty(open ? [] : makeParty(event.currentTarget.getBoundingClientRect()));
+    setOpen(!open);
+  };
 
   useEffect(() => {
     const tick = () => setLeft(Math.max(0, Math.floor((OFFER_END - Date.now()) / 1000)));
@@ -74,10 +162,10 @@ export function HolidayBanner({ className = "" }: { className?: string }) {
       </div>
 
       <div className={styles.text}>
-        <div className="text-base font-semibold">
-          Merry savings: <span className="text-[#F26A21]">$100 off setup</span>
+        <div className="text-xl font-semibold">
+          Merry savings: <span className="text-[#F26A21]">your gift is inside</span>
         </div>
-        <div className="text-[13px]">First month free. Ends December 31.</div>
+        <div className="text-[15px]">First month free. Ends December 31.</div>
       </div>
 
       <div className={styles.countdown}>
@@ -92,7 +180,7 @@ export function HolidayBanner({ className = "" }: { className?: string }) {
       <button
         type="button"
         className={`${styles.gift} ${open ? styles.open : ""}`}
-        onClick={() => setOpen((v) => !v)}
+        onClick={toggleGift}
         aria-label={open ? "Close the gift box" : "Open your gift"}
         aria-expanded={open}
       >
@@ -106,22 +194,22 @@ export function HolidayBanner({ className = "" }: { className?: string }) {
             <span className={styles.bow} />
           </span>
         </span>
-        {open &&
-          Array.from({ length: 24 }, (_, i) => (
-            <span
-              key={i}
-              aria-hidden="true"
-              className={styles.confetti}
-              style={
-                {
-                  background: CONFETTI[i % 5],
-                  "--x": `${((i * 37) % 150) - 90}px`,
-                  "--y": `${-((i * 53) % 80) - 8}px`,
-                } as React.CSSProperties
-              }
-            />
-          ))}
       </button>
+      {open && (
+        <div className={styles.prices}>
+          <DropPrice plan="Starter" base={300} />
+          <DropPrice plan="Growth" base={650} />
+        </div>
+      )}
+      {party.length > 0 &&
+        createPortal(
+          <div className={styles.party} aria-hidden="true">
+            {party.map((p, i) => (
+              <span key={i} className={styles[p.kind]} style={p.style} />
+            ))}
+          </div>,
+          document.body
+        )}
       <span className="sr-only" role="status">{open ? "$100 off the setup fee" : ""}</span>
     </aside>
   );
