@@ -335,12 +335,12 @@
 /* Wide screens: larger text, timer and box, so they fill the banner instead of leaving empty sides */
 @media (min-width: 1100px) {
   .banner {
-    column-gap: 84px;
-    padding-top: 34px;
-    padding-bottom: 18px;
+    column-gap: clamp(20px, 2vw, 28px);
+    padding-top: 28px;
+    padding-bottom: 12px;
   }
   .text div:first-child {
-    font-size: 28px;
+    font-size: 26px;
   }
   .text div:last-child {
     font-size: 19px;
@@ -349,7 +349,7 @@
     gap: 9px;
   }
   .countdown div {
-    width: 70px;
+    width: 64px;
     padding: 8px 0;
   }
   .countdown b {
@@ -361,4 +361,19 @@
   .gift {
     zoom: 1.35;
   }
+}
+
+.gift.leaving {
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.collected {
+  display: flex;
+  gap: 14px;
+  margin-top: -6px;
+  animation: arrive 0.5s ease-out;
+}
+@keyframes arrive {
+  from { opacity: 0; transform: scale(0.85); }
 }

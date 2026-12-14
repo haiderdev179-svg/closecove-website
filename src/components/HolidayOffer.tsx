@@ -92,10 +92,12 @@ function makeParty(from: DOMRect): Piece[] {
 }
 
 // Shown once the box is open: the old setup fee gets crossed out and the number counts down to the new one.
-function DropPrice({ plan, base }: { plan: string; base: number }) {
-  const [value, setValue] = useState(base);
+function DropPrice({ plan, base, still = false }: { plan: string; base: number; still?: boolean }) {
+  // still: the price has already counted down, so show it as it is
+  const [value, setValue] = useState(still ? base - OFFER_AMOUNT : base);
 
   useEffect(() => {
+    if (still) return;
     let frame = 0;
     let begin = 0;
     const step = (now: number) => {
@@ -106,7 +108,7 @@ function DropPrice({ plan, base }: { plan: string; base: number }) {
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [base]);
+  }, [base, still]);
 
   return (
     <div className={styles.tag}>
@@ -138,6 +140,23 @@ export function HolidayBanner({ className = "" }: { className?: string }) {
     if (open) return setShowPrices(true);
     const timer = setTimeout(() => setShowPrices(false), 750);
     return () => clearTimeout(timer);
+  }, [open]);
+
+  // Ten seconds after opening, the box leaves and the new prices take its place, so the card gets shorter
+  const [leaving, setLeaving] = useState(false);
+  const [collected, setCollected] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const fade = setTimeout(() => setLeaving(true), 10000);
+    const swap = setTimeout(() => {
+      setCollected(true);
+      setOpen(false);
+    }, 10500);
+    return () => {
+      clearTimeout(fade);
+      clearTimeout(swap);
+      setLeaving(false);
+    };
   }, [open]);
 
   const toggleGift = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -175,9 +194,9 @@ export function HolidayBanner({ className = "" }: { className?: string }) {
 
       <div className={styles.text}>
         <div className="text-xl font-semibold">
-          Merry savings: <span className="text-[#F26A21]">your gift is inside</span>
+          Merry savings: <span className="text-[#F26A21]">{collected ? "you just saved $100" : "your gift is inside"}</span>
         </div>
-        <div className="text-[15px]">First month free. Ends December 31.</div>
+        <div className="text-[15px] mt-2.5">First month free. Ends December 31.</div>
       </div>
 
       <div className={styles.countdown}>
@@ -189,9 +208,15 @@ export function HolidayBanner({ className = "" }: { className?: string }) {
         ))}
       </div>
 
+      {collected ? (
+        <div className={styles.collected}>
+          <DropPrice plan="Starter" base={300} still />
+          <DropPrice plan="Growth" base={650} still />
+        </div>
+      ) : (
       <button
         type="button"
-        className={`${styles.gift} ${open ? styles.open : ""}`}
+        className={`${styles.gift} ${open ? styles.open : ""} ${leaving ? styles.leaving : ""}`}
         onClick={toggleGift}
         aria-label={open ? "Close the gift box" : "Open your gift"}
         aria-expanded={open}
@@ -207,6 +232,7 @@ export function HolidayBanner({ className = "" }: { className?: string }) {
           </span>
         </span>
       </button>
+      )}
       <div className={`${styles.reveal} ${open ? styles.shown : ""}`}>
         <div className={styles.revealInner}>
           {(open || showPrices) && (
@@ -226,7 +252,7 @@ export function HolidayBanner({ className = "" }: { className?: string }) {
           </div>,
           document.body
         )}
-      <span className="sr-only" role="status">{open ? "$100 off the setup fee" : ""}</span>
+      <span className="sr-only" role="status">{open || collected ? "$100 off the setup fee" : ""}</span>
     </aside>
   );
 }
