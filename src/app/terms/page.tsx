@@ -49,6 +49,9 @@ export default function TermsPage() {
             <strong>Starter payments:</strong> $150 before setup starts and $150 at launch. Growth payments are confirmed in your agreement.
           </li>
           <li>
+            <strong>Holiday offer:</strong> agree to start by December 31, 2026 (US Eastern Time) and $100 comes off the one-time setup fee. Starter setup is then $200, paid as $100 before setup starts and $100 at launch, and Growth setup is $550. Under the delayed launch and deposit terms below, the first payment is then $100.
+          </li>
+          <li>
             <strong>Monthly fees:</strong> they begin once your system is live. Starter&apos;s first month after launch is free.
           </li>
           <li>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import { FadeIn } from "@/components/FadeIn";
+import { HolidayBanner, SetupPrice, useSetupFee } from "@/components/HolidayOffer";
 import { BillingToggle, AnimatedNumber, Reveal, useBilling, yearlyMonthly, yearlyTotal, money } from "@/components/BillingToggle";
 import {
   Phone,
@@ -39,6 +40,9 @@ export default function HVACPage() {
   return (
     <main className="min-h-screen bg-[#EAF2F6] text-[#10222F] overflow-x-hidden" style={{ lineHeight: 1.55 }}>
       <FunnelNavbar />
+      <div className="max-w-[1120px] mx-auto px-6 pt-5">
+        <HolidayBanner />
+      </div>
       <HeroSection />
       <HowItWorksSection />
       <HandoffSection />
@@ -409,7 +413,7 @@ function PricingSection() {
             <div className="flex justify-between items-start mb-5">
               <div>
                 <p className="text-[11px] uppercase tracking-[1px] text-[#8FA8B8] mb-1">Setup</p>
-                <p className="font-extrabold text-[42px] leading-none tracking-tight text-white">$300</p>
+                <p className="font-extrabold text-[42px] leading-none tracking-tight text-white"><SetupPrice base={300} tone="dark" /></p>
               </div>
               <div className="w-px bg-[#3B5565] self-stretch mx-4" />
               <div>
@@ -477,6 +481,7 @@ const TIME_SLOTS = [
    ═══════════════════════════════════════════════════════════════ */
 function FounderSection() {
   const billing = useBilling();
+  const setupFee = useSetupFee(300);
   const [formData, setFormData] = useState({
     name: "",
     businessName: "",
@@ -533,7 +538,7 @@ function FounderSection() {
           challenge: formData.challenge,
           smsConsent: formData.smsConsent,
           businessType: "HVAC",
-          selectedTier: "HVAC Funnel — Starter Plan " + (billing === "yearly" ? "($300 + $120/mo, billed yearly)" : "($300 + $150/mo)"),
+          selectedTier: "HVAC Funnel — Starter Plan " + (billing === "yearly" ? `($${setupFee} + $120/mo, billed yearly)` : `($${setupFee} + $150/mo)`),
         }),
       });
 

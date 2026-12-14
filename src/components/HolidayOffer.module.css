@@ -1,0 +1,216 @@
+.banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 30px 18px 14px;
+  border-radius: 12px;
+  background: #0f0f1a;
+  color: #fff;
+  text-align: left;
+}
+
+.lights {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+.lights span {
+  width: 8px;
+  height: 12px;
+  margin-top: -1px;
+  border-radius: 50%;
+  animation: blink 1.2s infinite;
+}
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+
+.text {
+  line-height: 1.5;
+}
+
+.countdown {
+  display: flex;
+  gap: 6px;
+}
+.countdown div {
+  width: 46px;
+  padding: 4px 0;
+  border-radius: 8px;
+  background: #1b1b33;
+  text-align: center;
+  line-height: 1.35;
+}
+.countdown b {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.countdown span {
+  display: block;
+  font-size: 11px;
+}
+
+.gift {
+  position: relative;
+  flex: none;
+  width: 90px;
+  height: 66px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.jiggle {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 100%;
+  animation: jiggle 1.6s ease-in-out infinite;
+}
+@keyframes jiggle {
+  0%, 55%, 100% { transform: rotate(0); }
+  60% { transform: rotate(-11deg) translateY(-4px); }
+  67% { transform: rotate(10deg) translateY(-6px); }
+  74% { transform: rotate(-8deg); }
+  81% { transform: rotate(6deg); }
+  88% { transform: rotate(-3deg); }
+}
+.open .jiggle {
+  animation: none;
+}
+
+.box,
+.lid,
+.bow,
+.prize {
+  position: absolute;
+  display: block;
+}
+.box {
+  left: 19px;
+  bottom: 2px;
+  width: 52px;
+  height: 36px;
+  border-radius: 4px;
+  background: #f26a21;
+  z-index: 2;
+}
+.lid {
+  left: 14px;
+  bottom: 38px;
+  width: 62px;
+  height: 12px;
+  border-radius: 4px;
+  background: #ff8a45;
+  z-index: 3;
+  transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.5s;
+}
+.box::before,
+.lid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  margin-left: -5px;
+  background: #ffd166;
+}
+.bow {
+  left: 50%;
+  bottom: 100%;
+  width: 0;
+  height: 0;
+}
+.bow::before,
+.bow::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  width: 12px;
+  height: 9px;
+  border: 3px solid #ffd166;
+  border-radius: 50%;
+}
+.bow::before {
+  right: 0;
+  transform: rotate(25deg);
+}
+.bow::after {
+  left: 0;
+  transform: rotate(-25deg);
+}
+.open .lid {
+  transform: translate(40px, -52px) rotate(75deg);
+  opacity: 0;
+}
+
+.prize {
+  left: 3px;
+  bottom: 4px;
+  width: 84px;
+  padding: 4px 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f0f1a;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.4);
+  z-index: 1;
+  transition: transform 0.55s 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.4s 0.2s;
+}
+.prize small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+}
+.open .prize {
+  opacity: 1;
+  transform: translateY(-26px) scale(1);
+  z-index: 4;
+}
+
+.confetti {
+  position: absolute;
+  left: 42px;
+  bottom: 34px;
+  width: 6px;
+  height: 9px;
+  z-index: 5;
+  pointer-events: none;
+  animation: burst 1s ease-out forwards;
+}
+@keyframes burst {
+  100% {
+    transform: translate(var(--x), var(--y)) rotate(400deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jiggle,
+  .lights span {
+    animation: none;
+  }
+  .confetti {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .gift {
+    margin: 0 auto;
+  }
+}

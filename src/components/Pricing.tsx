@@ -4,6 +4,7 @@ import React from "react";
 import { FadeIn } from "./FadeIn";
 import { BillingToggle, AnimatedNumber, Reveal, RevealInline, useBilling, yearlyMonthly, yearlyTotal, money } from "./BillingToggle";
 import { Check, ArrowRight } from "lucide-react";
+import { SetupPrice } from "./HolidayOffer";
 
 interface PricingProps {
   onSelectTier?: (tier: "starter" | "growth") => void;
@@ -84,7 +85,7 @@ export function Pricing({ onSelectTier }: PricingProps) {
                 <div className="mb-6 p-4 rounded-xl bg-zinc-50/80 dark:bg-white/[0.06] border border-zinc-200/80 dark:border-white/[0.08]">
                   <div className="flex items-baseline gap-2">
                     <span className="text-4xl font-bold text-zinc-950 dark:text-white tracking-tight">
-                      $300
+                      <SetupPrice base={300} />
                     </span>
                     <span className="text-sm text-zinc-500 dark:text-white/40">one-time setup</span>
                   </div>
@@ -157,7 +158,7 @@ export function Pricing({ onSelectTier }: PricingProps) {
                 <div className="mb-6 p-4 rounded-xl bg-orange-50/60 dark:bg-accent/10 border border-orange-100/80 dark:border-accent/20">
                   <div className="flex items-baseline gap-2">
                     <span className="text-4xl font-bold text-zinc-950 dark:text-white tracking-tight">
-                      $650
+                      <SetupPrice base={650} />
                     </span>
                     <span className="text-sm text-zinc-500 dark:text-white/40">one-time setup</span>
                   </div>

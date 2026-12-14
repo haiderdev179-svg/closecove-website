@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { FadeIn } from "./FadeIn";
 import { useBilling } from "./BillingToggle";
+import { useSetupFee } from "./HolidayOffer";
 import { CheckCircle2, Loader2, ArrowRight } from "lucide-react";
 
 /* ═══════════════════════════════════════════════════════════════
@@ -33,6 +34,8 @@ interface InquiryFormProps {
 
 export function InquiryForm({ selectedTier, onClearTier }: InquiryFormProps) {
   const billing = useBilling();
+  const starterSetup = useSetupFee(300);
+  const growthSetup = useSetupFee(650);
   const [formData, setFormData] = useState({
     name: "",
     businessName: "",
@@ -108,8 +111,8 @@ export function InquiryForm({ selectedTier, onClearTier }: InquiryFormProps) {
           smsConsent: formData.smsConsent,
           selectedTier: selectedTier
             ? selectedTier === "growth"
-              ? billing === "yearly" ? "Growth Plan ($650 + $200/mo, billed yearly)" : "Growth Plan ($650 + $250/mo)"
-              : billing === "yearly" ? "Starter Plan ($300 + $120/mo, billed yearly)" : "Starter Plan ($300 + $150/mo)"
+              ? billing === "yearly" ? `Growth Plan ($${growthSetup} + $200/mo, billed yearly)` : `Growth Plan ($${growthSetup} + $250/mo)`
+              : billing === "yearly" ? `Starter Plan ($${starterSetup} + $120/mo, billed yearly)` : `Starter Plan ($${starterSetup} + $150/mo)`
             : "General Inquiry",
         }),
       });
