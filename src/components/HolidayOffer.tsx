@@ -132,7 +132,19 @@ export function HolidayBanner({ className = "" }: { className?: string }) {
     return () => clearTimeout(timer);
   }, [party]);
 
+  // The prices stay in the page while the section folds shut, then are removed
+  const [showPrices, setShowPrices] = useState(false);
+  useEffect(() => {
+    if (open) return setShowPrices(true);
+    const timer = setTimeout(() => setShowPrices(false), 750);
+    return () => clearTimeout(timer);
+  }, [open]);
+
   const toggleGift = (event: React.MouseEvent<HTMLButtonElement>) => {
+    // Ease the box upright from wherever the wiggle had it, instead of snapping
+    const box = event.currentTarget.firstElementChild as HTMLElement;
+    const from = getComputedStyle(box).transform;
+    if (!open && from !== "none") box.animate?.([{ transform: from }, { transform: "none" }], { duration: 300, easing: "ease-out" });
     setParty(open ? [] : makeParty(event.currentTarget.getBoundingClientRect()));
     setOpen(!open);
   };
@@ -195,12 +207,16 @@ export function HolidayBanner({ className = "" }: { className?: string }) {
           </span>
         </span>
       </button>
-      {open && (
-        <div className={styles.prices}>
-          <DropPrice plan="Starter" base={300} />
-          <DropPrice plan="Growth" base={650} />
+      <div className={`${styles.reveal} ${open ? styles.shown : ""}`}>
+        <div className={styles.revealInner}>
+          {(open || showPrices) && (
+            <div className={styles.prices}>
+              <DropPrice plan="Starter" base={300} />
+              <DropPrice plan="Growth" base={650} />
+            </div>
+          )}
         </div>
-      )}
+      </div>
       {party.length > 0 &&
         createPortal(
           <div className={styles.party} aria-hidden="true">
